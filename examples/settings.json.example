@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PP=\"${CLAUDE_PROJECT_DIR:-$(pwd)}\"; python \"$PP/scripts/merge_worktree_back.py\" \"$PP\"",
+            "timeout": 120,
+            "statusMessage": "auto-merge session worktree -> target branch"
+          }
+        ]
+      }
+    ]
+  }
+}
