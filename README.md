@@ -136,6 +136,15 @@ merge fast on large repos, and the resume watcher's state machine -- see
   by hand.
 - **The merge never pushes.** It's local-only, by design -- push on your own
   schedule, with your own review.
+- **It may commit loose changes on the target branch.** If the target branch
+  is checked out and the merge is blocked by uncommitted local changes, the
+  script commits *everything* in the working tree once
+  (`chore: snapshot target branch before merge (...)`) and retries. Those
+  changes don't have to be session-related -- unrelated manual edits sitting
+  in your working tree get swept into that snapshot commit. Nothing is lost
+  and nothing is pushed, so `git reset --soft HEAD~1` undoes it, but if you
+  habitually keep work-in-progress uncommitted on your main branch, know this
+  before you wire the hook up.
 - **The watcher only runs `claude -c -p` in the directory you configured**
   (`-ProjectPath`), and only after the reset time in the flag file has
   passed. It never touches any other project.
